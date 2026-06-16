@@ -2,6 +2,18 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Start the local PostgreSQL database used by the website:
+
+```bash
+npm run db:start
+```
+
+Reset and seed the cars table from `database/seed.sql`:
+
+```bash
+npm run db:seed
+```
+
 First, run the development server:
 
 ```bash
