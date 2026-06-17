@@ -1,11 +1,28 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { submitContactForm } from '@/app/actions';
 import { AlertCircle, CheckCircle, Loader2, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function ContactPage() {
   const [state, formAction, isPending] = useActionState(submitContactForm, null);
+
+  useEffect(() => {
+    if (state) {
+      if (state.success) {
+        toast.success(state.message, {
+          action: state.whatsappUrl ? {
+            label: 'واتساب',
+            onClick: () => window.open(state.whatsappUrl, '_blank')
+          } : undefined,
+          duration: 5000,
+        });
+      } else {
+        toast.error(state.error);
+      }
+    }
+  }, [state]);
   const officeAddress = 'شارع التسعين، التجمع الخامس، القاهرة، مصر';
   const mapQuery = encodeURIComponent(officeAddress);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
@@ -133,32 +150,6 @@ export default function ContactPage() {
                   className="w-full resize-none rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-300/50 focus:bg-black/35"
                 />
               </div>
-
-              {state && !state.success && (
-                <div className="flex items-center gap-2 rounded-2xl border border-rose-300/20 bg-rose-400/10 p-4 text-sm text-rose-100">
-                  <AlertCircle className="h-5 w-5 shrink-0" />
-                  <span>{state.error}</span>
-                </div>
-              )}
-
-              {state && state.success && (
-                <div className="space-y-3 rounded-2xl border border-emerald-300/20 bg-emerald-400/10 p-4 text-sm text-emerald-100">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 shrink-0" />
-                    <span>{state.message}</span>
-                  </div>
-                  {state.whatsappUrl && (
-                    <a
-                      href={state.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex rounded-full bg-emerald-300 px-4 py-2 text-xs font-extrabold text-emerald-950 transition hover:bg-emerald-200"
-                    >
-                      إرسال نفس الطلب عبر واتساب
-                    </a>
-                  )}
-                </div>
-              )}
 
               <button
                 type="submit"

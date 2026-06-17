@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { Toaster } from 'sonner';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,6 +44,50 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <Footer />
         <ScrollToTopButton />
+        <Toaster position="top-center" richColors theme="dark" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'LocalBusiness',
+              name: 'الريان كار لتأجير السيارات',
+              image: 'https://alrayyan-cars.com/favicon.png',
+              '@id': 'https://alrayyan-cars.com',
+              url: 'https://alrayyan-cars.com',
+              telephone: '+201033257024',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: 'شارع التسعين',
+                addressLocality: 'التجمع الخامس',
+                addressRegion: 'القاهرة',
+                addressCountry: 'EG',
+              },
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: 30.0131,
+                longitude: 31.4334,
+              },
+              openingHoursSpecification: {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: [
+                  'Monday',
+                  'Tuesday',
+                  'Wednesday',
+                  'Thursday',
+                  'Friday',
+                  'Saturday',
+                  'Sunday',
+                ],
+                opens: '09:00',
+                closes: '22:00',
+              },
+              sameAs: [
+                'https://wa.me/201033257024',
+              ],
+            }),
+          }}
+        />
       </body>
     </html>
   );

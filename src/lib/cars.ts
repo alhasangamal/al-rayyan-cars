@@ -1,4 +1,4 @@
-import { query } from './db';
+import { prisma } from './db';
 import { Car } from '@/types';
 
 function getErrorMessage(error: unknown) {
@@ -249,18 +249,24 @@ export const SAMPLE_CARS: Car[] = [
   },
 ];
 
+// Helper to format prisma decimal to number
+function formatCar(car: any): Car {
+  return {
+    ...car,
+    daily_rental_price: Number(car.daily_rental_price),
+    weekly_rental_price: car.weekly_rental_price ? Number(car.weekly_rental_price) : null,
+    monthly_rental_price: car.monthly_rental_price ? Number(car.monthly_rental_price) : null,
+  };
+}
+
 // Fetch all available cars
 export async function getAvailableCars(): Promise<Car[]> {
   try {
-    const cars = await query<Car>(
-      "SELECT id, car_name, car_model, model_year, color, body_type, fuel_type, transmission, engine_cc, seats, daily_rental_price, weekly_rental_price, monthly_rental_price, status, image_url, notes FROM cars WHERE status = 'available' ORDER BY daily_rental_price DESC"
-    );
-    return cars.map(car => ({
-      ...car,
-      daily_rental_price: Number(car.daily_rental_price),
-      weekly_rental_price: car.weekly_rental_price ? Number(car.weekly_rental_price) : null,
-      monthly_rental_price: car.monthly_rental_price ? Number(car.monthly_rental_price) : null,
-    }));
+    const cars = await prisma.car.findMany({
+      where: { status: 'available' },
+      orderBy: { daily_rental_price: 'desc' },
+    });
+    return cars.map(formatCar);
   } catch (error) {
     console.warn(`PostgreSQL unavailable, using fallback available car data (${getErrorMessage(error)}).`);
     return SAMPLE_CARS.filter(c => c.status === 'available');
@@ -270,15 +276,13 @@ export async function getAvailableCars(): Promise<Car[]> {
 // Fetch all cars for the public catalog filters
 export async function getAllCars(): Promise<Car[]> {
   try {
-    const cars = await query<Car>(
-      "SELECT id, car_name, car_model, model_year, color, body_type, fuel_type, transmission, engine_cc, seats, daily_rental_price, weekly_rental_price, monthly_rental_price, status, image_url, notes FROM cars ORDER BY status ASC, daily_rental_price ASC"
-    );
-    return cars.map(car => ({
-      ...car,
-      daily_rental_price: Number(car.daily_rental_price),
-      weekly_rental_price: car.weekly_rental_price ? Number(car.weekly_rental_price) : null,
-      monthly_rental_price: car.monthly_rental_price ? Number(car.monthly_rental_price) : null,
-    }));
+    const cars = await prisma.car.findMany({
+      orderBy: [
+        { status: 'asc' },
+        { daily_rental_price: 'asc' }
+      ],
+    });
+    return cars.map(formatCar);
   } catch (error) {
     console.warn(`PostgreSQL unavailable, using fallback catalog car data (${getErrorMessage(error)}).`);
     return SAMPLE_CARS;
@@ -288,15 +292,12 @@ export async function getAllCars(): Promise<Car[]> {
 // Fetch featured available cars (e.g. limit 3 for homepage)
 export async function getFeaturedCars(): Promise<Car[]> {
   try {
-    const cars = await query<Car>(
-      "SELECT id, car_name, car_model, model_year, color, body_type, fuel_type, transmission, engine_cc, seats, daily_rental_price, weekly_rental_price, monthly_rental_price, status, image_url, notes FROM cars WHERE status = 'available' ORDER BY daily_rental_price DESC LIMIT 3"
-    );
-    return cars.map(car => ({
-      ...car,
-      daily_rental_price: Number(car.daily_rental_price),
-      weekly_rental_price: car.weekly_rental_price ? Number(car.weekly_rental_price) : null,
-      monthly_rental_price: car.monthly_rental_price ? Number(car.monthly_rental_price) : null,
-    }));
+    const cars = await prisma.car.findMany({
+      where: { status: 'available' },
+      orderBy: { daily_rental_price: 'desc' },
+      take: 3,
+    });
+    return cars.map(formatCar);
   } catch (error) {
     console.warn(`PostgreSQL unavailable, using fallback featured car data (${getErrorMessage(error)}).`);
     return SAMPLE_CARS.filter(c => c.status === 'available').slice(0, 3);
@@ -306,15 +307,10 @@ export async function getFeaturedCars(): Promise<Car[]> {
 // Fetch all cars for the animated hero showcase, including rented and maintenance cars
 export async function getShowcaseCars(): Promise<Car[]> {
   try {
-    const cars = await query<Car>(
-      "SELECT id, car_name, car_model, model_year, color, body_type, fuel_type, transmission, engine_cc, seats, daily_rental_price, weekly_rental_price, monthly_rental_price, status, image_url, notes FROM cars ORDER BY id ASC"
-    );
-    return cars.map(car => ({
-      ...car,
-      daily_rental_price: Number(car.daily_rental_price),
-      weekly_rental_price: car.weekly_rental_price ? Number(car.weekly_rental_price) : null,
-      monthly_rental_price: car.monthly_rental_price ? Number(car.monthly_rental_price) : null,
-    }));
+    const cars = await prisma.car.findMany({
+      orderBy: { id: 'asc' },
+    });
+    return cars.map(formatCar);
   } catch (error) {
     console.warn(`PostgreSQL unavailable, using fallback showcase car data (${getErrorMessage(error)}).`);
     return SAMPLE_CARS;
@@ -324,18 +320,11 @@ export async function getShowcaseCars(): Promise<Car[]> {
 // Fetch single car details by ID
 export async function getCarById(id: number): Promise<Car | null> {
   try {
-    const cars = await query<Car>(
-      "SELECT id, car_name, car_model, model_year, color, body_type, fuel_type, transmission, engine_cc, seats, daily_rental_price, weekly_rental_price, monthly_rental_price, status, image_url, notes FROM cars WHERE id = $1",
-      [id]
-    );
-    if (cars.length === 0) return null;
-    const car = cars[0];
-    return {
-      ...car,
-      daily_rental_price: Number(car.daily_rental_price),
-      weekly_rental_price: car.weekly_rental_price ? Number(car.weekly_rental_price) : null,
-      monthly_rental_price: car.monthly_rental_price ? Number(car.monthly_rental_price) : null,
-    };
+    const car = await prisma.car.findUnique({
+      where: { id },
+    });
+    if (!car) return null;
+    return formatCar(car);
   } catch (error) {
     console.warn(`PostgreSQL unavailable, fetching fallback car with ID ${id} (${getErrorMessage(error)}).`);
     const car = SAMPLE_CARS.find(c => c.id === id);

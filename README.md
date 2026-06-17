@@ -1,48 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="public/logo-cropped.png" alt="شعار الريان كار" width="320" style="border-radius: 16px; border: 2px solid rgba(34,211,238,0.3); box-shadow: 0 0 30px rgba(34,211,238,0.2);" />
+</p>
 
-## Getting Started
+<h1 align="center">الريان لـتأجير السيارات 🚗✨</h1>
+<p align="center"><b>المنصة التسويقية الفاخرة لـتأجير السيارات الحديثة في مصر - بتصميم داكن سينمائي وتفاعلي متكامل</b></p>
 
-Start the local PostgreSQL database used by the website:
+<p align="center">
+  <a href="https://nextjs.org/">
+    <img src="https://img.shields.io/badge/Next.js-16.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  </a>
+  <a href="https://www.typescriptlang.org/">
+    <img src="https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  </a>
+  <a href="https://tailwindcss.com/">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4.0-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  </a>
+  <a href="https://prisma.io/">
+    <img src="https://img.shields.io/badge/Prisma_ORM-v5.10-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma ORM" />
+  </a>
+  <a href="https://www.postgresql.org/">
+    <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  </a>
+</p>
+
+---
+
+## 🌌 تجربة التصميم الفاخر (Cinematic UX)
+
+تم بناء **الريان كار** بهوية بصرية مستوحاة من مواقع السيارات الرياضية العالمية الفاخرة، لتوفير تجربة مستخدم تأسر الحواس:
+*   🌌 **الخلفية العميقة والمؤثرات النيونية:** تصميم بلون الفحم الداكن والأسود المطلق الممزوج بإضاءات هالة نيونية تفاعلية باللون السيان والأزرق الإلكتروني.
+*   🖱️ **البارالاكس التفاعلي (Interactive Parallax):** سيارة الواجهة الرئيسية تتحرك ديناميكياً مع حركة مؤشر الماوس للزائر، مصحوبة بأوسمة مواصفات عائمة (Floating Specs) تعطي إيحاءً ثلاثي الأبعاد.
+*   🔮 **التأثيرات الزجاجية (Glassmorphic HUD):** استخدام بطاقات شبه شفافة ذات تباين ناعم وحواف زجاجية مضيئة لتعزيز البعد البصري للمحتوى.
+*   📐 **متجاوب كلياً مع الحفاظ على الأداء:** يدعم الهواتف والشاشات اللوحية والشاشات العريضة بدقة مثالية، مع كشف تلقائي لأجهزة الزوار لتخفيف حركة التأثيرات على الهواتف الأقل أداءً.
+
+---
+
+## 🚀 ترقيات وتحديثات الواجهة الفائقة (Advanced Features)
+
+لقد تم تزويد الموقع بأحدث الميزات التفاعلية الاحترافية لتعظيم معدلات الحجز والتواصل:
+*   🏁 **شاشة تحميل سينمائية متطورة (Supercar HUD Loading):**
+    *   رسم مسار خطي ذاتي لسيارة خارقة (SVG Silhouette Path Animation).
+    *   جنوط مضيئة تدور باستمرار ومسارات سرعة تتدفق عبر الخلفية.
+    *   **عداد سرعة رقمي** يتسارع من `0` إلى `240 كم/ساعة` بالتزامن مع النسبة المئوية للتحميل، معربة بالكامل بالأرقام العربية (RTL).
+    *   **الحل الأمثل لـ Hydration:** تم إعداد إحداثيات وسرعات خطوط الحركة بشكل محدد (Deterministic `lineConfigs`) لمنع أي تضارب بين خادم الـ SSR والمتصفح.
+*   📱 **شريط الحجز السريع للهواتف (Sticky Booking Bar):** يظهر شريط عائم سفلي على شاشات الهواتف عند تصفح تفاصيل أي سيارة لتسريع إجراءات الحجز.
+*   💬 **إشعارات Toast تفاعلية (Modern Alerts via Sonner):** استخدام مكتبة `Sonner` لعرض التنبيهات بنعومة، مدمج معها زر سريع لإتمام الحجز وإرساله عبر واتساب.
+*   📸 **معرض صور تفاعلي (Embla Carousel):** معرض صور ذكي وتلقائي الحركة بصفحة السيارة يتيح التنقل بالسحب واللمس.
+*   🔗 **قسم سيارات مقترحة (Related Cars):** يوصي بـ 3 سيارات مشابهة في فئة السعر والمواصفات لجلب انتباه العميل للمزيد من الخيارات.
+
+---
+
+## 🛠️ البنية التحتية البرمجية والموثوقية
+
+*   💾 **التحول إلى Prisma ORM:**
+    *   تمت ترقية هيكل البيانات بالكامل من استخدام استعلامات `pg` اليدوية إلى محرك استعلامات `Prisma ORM` لتوفير أمان تام للأنواع (Type-Safety).
+    *   استخدام نظام **الدعم الاحتياطي (Fallback Mode)**: إذا لم تكن قاعدة البيانات نشطة، يقوم النظام بتحميل بيانات محاكاة محلية (`SAMPLE_CARS`) تلقائياً ليبقى الموقع يعمل دون توقف.
+*   🛡️ **التحقق من المدخلات بـ Zod:** حماية نماذج المراسلة والاتصال عبر سيرفر التطبيق باستخدام مخططات `Zod Schema` للتأكد من سلامة وصحة البيانات المدخلة قبل معالجتها.
+*   📈 **تحسين محركات البحث الفائق (Schema Markup):**
+    *   إضافة هيكل بيانات محلي `JSON-LD` (نوع `LocalBusiness`) لتعريف جوجل بموقعك، أرقام التواصل، ساعات العمل، ومقر الإدارة لرفع الترتيب محلياً في نتائج البحث.
+
+---
+
+## 📂 الهيكل العام للمشروع
 
 ```bash
-npm run db:start
+📂 Car Rental/
+ ├── 📂 prisma/                  # ملفات Prisma وتهيئة الجداول
+ │    └── 📄 schema.prisma       # نموذج وتوصيف قاعدة البيانات للمشروع
+ ├── 📂 database/                # ملفات قاعدة البيانات ومخططات الاستعلام القياسية
+ │    ├── 📄 schema.sql          # بناء الجداول بلغة SQL
+ │    └── 📄 seed.sql            # البيانات الافتراضية للسيارات الـ 8
+ ├── 📂 public/                  # المرفقات العامة، الصور، الشعارات
+ │    ├── 📄 logo-cropped.png    # شعار "الريان كار" الأساسي
+ │    └── 📂 uploads/cars/main/  # صور السيارات بصيغة WebP فائقة الجودة
+ ├── 📂 src/
+ │    ├── 📂 app/                # إدارة الصفحات والمسارات الديناميكية (App Router)
+ │    │    ├── 📄 layout.tsx     # هيكل الموقع الداكن، الخط Cairo، وتأكيد الـ SEO
+ │    │    ├── 📄 loading.tsx    # استدعاء واجهة التحميل المتطورة
+ │    │    ├── 📄 page.tsx       # واجهة الهبوط الرئيسية
+ │    │    └── 📄 actions.ts     # السيرفر الخاص بـ Server Actions للتحقق والحجز
+ │    ├── 📂 components/         # المكونات التفاعلية المضيئة والحركية
+ │    │    ├── 📄 PremiumHeroSection.tsx  # البطل السينمائي التفاعلي
+ │    │    ├── 📄 LuxuryCarCard.tsx       # بطاقة السيارة بتأثير النيون
+ │    │    ├── 📄 SkeletonCarCard.tsx     # الهياكل العظمية لحالة التحميل
+ │    │    ├── 📄 StickyBookingBar.tsx    # شريط الحجز العائم للهواتف
+ │    │    └── 📄 LoadingRoadAnimation.tsx # تأثير شاشة التحميل المطورة
+ │    └── 📂 lib/                # معالجات جلب البيانات والربط بالخادم
+ │         ├── 📄 db.ts          # تهيئة اتصال Prisma Client
+ │         └── 📄 cars.ts        # دوال جلب السيارات وتفعيل نظام الـ Fallback
 ```
 
-Reset and seed the cars table from `database/seed.sql`:
+---
 
+## ⚙️ التثبيت والتشغيل المحلي
+
+### 1️⃣ تنصيب الحزم والاعتماديات
+افتح مجلد المشروع في الـ Terminal وقم بتثبيت الحزم المطلوبة:
 ```bash
-npm run db:seed
+npm install
 ```
 
-First, run the development server:
+### 2️⃣ تهيئة متغيرات البيئة وقاعدة البيانات
+قم بإنشاء ملف `.env.local` في المجلد الرئيسي للمشروع وضع رابط اتصال الـ PostgreSQL الخاص بك:
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/DATABASE_NAME?schema=public"
+```
 
+*   **توليد الـ Client الخاص بـ Prisma:**
+    ```bash
+    npx prisma generate
+    ```
+*   **دفع الجدول والبيانات لقاعدة بياناتك:**
+    إذا كنت تريد توليد الهيكل والجدول مباشرة في سيرفرك:
+    ```bash
+    npx prisma db push
+    ```
+*   **تغذية قاعدة البيانات (Seed Data):**
+    لإدخال السيارات الثمانية الأساسية لقاعدة البيانات:
+    ```bash
+    npm run db:seed
+    ```
+
+### 3️⃣ تشغيل بيئة التطوير المحلية
+لتشغيل السيرفر المحلي ومعاينة التغييرات الفورية:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+افتح المتصفح على: **[http://localhost:3000](http://localhost:3000)**
+
+### 4️⃣ بناء نسخة الإنتاج الجاهزة للرفع
+لبناء وتجميع كود الموقع بشكل مضغوط ومهيأ ومثالي للأداء:
+```bash
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📞 بيانات التواصل والحجز (الإدارة)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*   **رقم هاتف الإدارة المباشر:** [01033257024](tel:+201033257024)
+*   **رابط واتساب الفوري:** [راسلنا الآن عبر واتساب](https://wa.me/201033257024)
+*   **المقر الرئيسي للشركة:** شارع التسعين، التجمع الخامس، القاهرة، جمهورية مصر العربية.

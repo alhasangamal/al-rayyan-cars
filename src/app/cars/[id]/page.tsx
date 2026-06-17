@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -10,10 +9,12 @@ import {
   Compass,
   ArrowRight,
   MessageSquare,
-  Car as CarIcon
 } from 'lucide-react';
-import { getCarById } from '@/lib/cars';
+import { getCarById, getAllCars } from '@/lib/cars';
 import { formatPrice } from '@/lib/format';
+import ImageCarousel from '@/components/ImageCarousel';
+import StickyBookingBar from '@/components/StickyBookingBar';
+import LuxuryCarCard from '@/components/LuxuryCarCard';
 
 interface CarDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -40,6 +41,13 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
   if (!car) {
     notFound();
   }
+
+  const allCars = await getAllCars();
+  // Get up to 3 related cars (same brand or close price, exclude current)
+  const relatedCars = allCars
+    .filter(c => c.id !== car.id)
+    .sort((a, b) => Math.abs(a.daily_rental_price - car.daily_rental_price) - Math.abs(b.daily_rental_price - car.daily_rental_price))
+    .slice(0, 3);
 
   // Construct WhatsApp Booking URL
   const waNumber = '201033257024';
@@ -77,22 +85,10 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
           <div className="space-y-6 lg:col-span-7">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/40 shadow-2xl shadow-black/40">
               <div className="absolute inset-x-10 bottom-8 h-20 rounded-full bg-cyan-400/20 blur-3xl" />
-              <div className="relative aspect-[16/10]">
-              {car.image_url ? (
-                <Image
-                  src={car.image_url}
-                  alt={`${car.car_name} ${car.car_model}`}
-                  fill
-                  sizes="(max-w-5xl) 60vw, 100vw"
-                  className="object-contain p-8 drop-shadow-[0_42px_70px_rgba(0,0,0,0.75)]"
-                  priority={true}
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-cyan-100/70">
-                  <CarIcon className="h-24 w-24" />
-                </div>
-              )}
-              </div>
+              <ImageCarousel 
+                images={[car.image_url, car.image_url]} 
+                altText={`${car.car_name} ${car.car_model}`} 
+              />
             </div>
 
             {car.notes && (
@@ -217,21 +213,31 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
               
             </div>
           </div>
-
         </div>
 
+        {relatedCars.length > 0 && (
+          <div className="mt-20 space-y-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-extrabold text-white sm:text-3xl">سيارات قد تعجبك</h2>
+              <Link href="/cars" className="text-sm font-bold text-cyan-300 hover:text-cyan-200">
+                عرض كل السيارات
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {relatedCars.map((relatedCar, index) => (
+                <LuxuryCarCard key={relatedCar.id} car={relatedCar} index={index} />
+              ))}
+            </div>
+          </div>
+        )}
+
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/85 p-3 backdrop-blur-xl lg:hidden">
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-cyan-400 py-3 text-sm font-extrabold text-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.28)]"
-        >
-          <MessageSquare className="h-5 w-5" />
-          <span>احجز {car.car_name} عبر واتساب</span>
-        </a>
-      </div>
+      
+      <StickyBookingBar 
+        carName={car.car_name} 
+        pricePerDay={car.daily_rental_price} 
+        whatsappUrl={waUrl} 
+      />
     </div>
   );
 }
